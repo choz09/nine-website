@@ -244,8 +244,8 @@
   .faq-item:last-child{ border-bottom:1px solid var(--line); }
   .faq-item summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 4px; font-weight:700; font-size:15px; line-height:1.6; color:var(--body-ink); }
   .faq-item summary::-webkit-details-marker{ display:none; }
-  .faq-item summary::after{ content:"+"; flex:none; width:24px; height:24px; line-height:22px; text-align:center; border:1px solid var(--gold); border-radius:50%; color:var(--wood); font-weight:400; font-size:16px; transition:transform .2s; }
-  .faq-item[open] summary::after{ content:"\2212"; }
+  .faq-item summary::after{ content:""; flex:none; width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:8px solid var(--gold); margin:0 8px 0 0; transition:transform .2s; }
+  .faq-item[open] summary::after{ transform:rotate(180deg); }
   .faq-item summary:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
   .faq-a{ padding:0 4px 20px; font-size:14.5px; line-height:1.95; color:var(--body-muted); }
   .faq-a p{ margin:0; }
@@ -447,18 +447,18 @@
     <div class="eyebrow">FAQ</div>
     <h2>初めての方のよくある質問</h2>
     <div class="faq-list">
-      <details class="faq-item"><summary>ポーカーのルールを知らなくても遊べますか?</summary><div class="faq-a"><p>はい、ルールを知らなくても大丈夫です。<br>無料の初心者講習で、スタッフがルールを案内します。<br>遊び始めてからも、<br class="br-mobile">迷ったときは隣でアドバイスします。</p></div></details>
-      <details class="faq-item"><summary>ポーカーって違法じゃないんですか?</summary><div class="faq-a"><p>POKER ROOM NINEは、<br class="br-mobile">遊ぶこと自体を楽しむアミューズメントです。<br>現金や景品のやり取りは一切なく、<br class="br-mobile">チップを現金や景品に交換することもありません。<br>ゲームセンターと同じ感覚で楽しめます。</p></div></details>
-      <details class="faq-item"><summary>いくらあれば遊べますか?</summary><div class="faq-a"><p>リングゲームは3,500円から、<br class="br-mobile">トーナメントは4,000円から遊べます。<br>どちらもエントランス料1,000円を含み、<br class="br-mobile">追加のチップを買わなければ予算を抑えて楽しめます。<br>水曜と木曜は、初心者の方が遊びやすい日です。<br>隔週の水曜は、通常より気軽に座れる一卓があります。<br>毎週木曜のトーナメントは、<br class="br-mobile">19時50分までに着席すれば、<br class="br-mobile">1stエントリーが無料です。<br>エントランス料は必要です。</p></div></details>
-      <details class="faq-item"><summary>入場料やチャージ、チップの手数料はかかりますか?</summary><div class="faq-a"><p>入場時にエントランス料1,000円がかかります。<br>ソフトドリンク飲み放題のドリンクバーが含まれ、<br class="br-mobile">プラス1,000円でアルコールも飲み放題にできます。<br>チップの引き出し手数料・預入手数料は無料です。</p></div></details>
-      <details class="faq-item"><summary>初心者講習は無料ですか?何時まで受けられますか?</summary><div class="faq-a"><p>はい、無料です。<br>所要時間は30分から1時間で、<br class="br-mobile">受付は営業時間中いつでもできます。</p></div></details>
-      <details class="faq-item"><summary>学生割引はありますか?</summary><div class="faq-a"><p>はい、学生証を見せると、<br class="br-mobile">初回のチップが半額になります。<br>100BB(5,000円分)が2,500円です。<br>2回目以降も、<br class="br-mobile">チップがなくなって買い足すときは学生特別価格で、<br class="br-mobile">100BB(5,000円分)が3,000円です。</p></div></details>
-      <details class="faq-item"><summary>予約は必要ですか?</summary><div class="faq-a"><p>予約は不要です。そのままご来店ください。<br>年に数回、予約優先の特別なイベントがあります。<br class="br-mobile">その場合はイベントの告知でお知らせします。</p></div></details>
-      <details class="faq-item"><summary>営業時間は何時から何時までですか?</summary><div class="faq-a"><p>平日は18時から24時、<br class="br-mobile">土日祝は12時から24時です。<br>一番にぎわうのは19時ごろからで、<br class="br-mobile">夜に向けて卓が埋まっていきます。</p></div></details>
-      <details class="faq-item"><summary>年齢制限はありますか?</summary><div class="faq-a"><p>18歳以上の方がご利用いただけます。</p></div></details>
-      <details class="faq-item"><summary>服装や持ち物、支払い方法は?</summary><div class="faq-a"><p>特別な服装や持ち物は必要ありません。<br>ご来店時のお支払い(料金)は現金のみです。</p></div></details>
-      <details class="faq-item"><summary>駐車場はありますか?</summary><div class="faq-a"><p>はい、専用駐車場があります。</p></div></details>
-      <details class="faq-item"><summary>タバコは吸えますか?</summary><div class="faq-a"><p>店内は禁煙です。<br>店の外に喫煙所があります。</p></div></details>
+      <details class="faq-item"><summary>ポーカーのルールを知らなくても<br class="br-mobile">遊べますか？</summary><div class="faq-a"><p>はい、ルールを知らなくても大丈夫です。<br>無料の初心者講習で、スタッフがルールを案内します。<br>遊び始めてからも、<br class="br-mobile">迷ったときは隣でアドバイスします。</p></div></details>
+      <details class="faq-item"><summary>ポーカーって違法じゃないんですか？</summary><div class="faq-a"><p>POKER ROOM NINEは、<br class="br-mobile">遊ぶこと自体を楽しむアミューズメントです。<br>現金や景品のやり取りは一切なく、<br class="br-mobile">チップを現金や景品に交換することもありません。<br>ゲームセンターと同じ感覚で楽しめます。</p></div></details>
+      <details class="faq-item"><summary>いくらあれば遊べますか？</summary><div class="faq-a"><p>リングゲームは3,500円から、<br class="br-mobile">トーナメントは4,000円から遊べます。<br>どちらもエントランス料1,000円を含み、預入れチップがあればエントランス料のみで<br class="br-mobile">楽しめます。<br>水曜と木曜は、初心者の方が遊びやすい日です。<br>隔週の水曜は、通常より気軽に座れる一卓があります。<br>毎週木曜のトーナメントは、<br class="br-mobile">19時50分までに着席すれば、<br class="br-mobile">1stエントリーが無料です。<br>エントランス料は必要です。</p></div></details>
+      <details class="faq-item"><summary>入場料やチャージ、チップの手数料はかかりますか？</summary><div class="faq-a"><p>入場時にエントランス料1,000円がかかります。<br>ソフトドリンク飲み放題のドリンクバーが含まれ、<br class="br-mobile">プラス1,000円でアルコールも飲み放題にできます。<br>チップの引き出し手数料・預入手数料は無料です。</p></div></details>
+      <details class="faq-item"><summary>初心者講習は無料ですか？何時まで<br class="br-mobile">受けられますか？</summary><div class="faq-a"><p>はい、無料です。<br>所要時間は30分から1時間で、<br class="br-mobile">受付は営業時間中いつでもできます。</p></div></details>
+      <details class="faq-item"><summary>学生割引はありますか？</summary><div class="faq-a"><p>はい、学生証を見せると、<br class="br-mobile">初回のチップが半額になります。<br>100BB(5,000円分)が2,500円です。<br>2回目以降も、<br class="br-mobile">チップがなくなって買い足すときは学生特別価格で、<br class="br-mobile">100BB(5,000円分)が3,000円です。</p></div></details>
+      <details class="faq-item"><summary>予約は必要ですか？</summary><div class="faq-a"><p>予約は不要です。そのままご来店ください。<br>年に数回、予約優先の特別なイベントがあります。<br class="br-mobile">その場合はイベントの告知でお知らせします。</p></div></details>
+      <details class="faq-item"><summary>営業時間は何時から何時までですか？</summary><div class="faq-a"><p>平日は18時から24時、<br class="br-mobile">土日祝は12時から24時です。<br>一番にぎわうのは19時ごろからで、<br class="br-mobile">夜に向けて卓が埋まっていきます。</p></div></details>
+      <details class="faq-item"><summary>年齢制限はありますか？</summary><div class="faq-a"><p>18歳以上の方がご利用いただけます。</p></div></details>
+      <details class="faq-item"><summary>服装や持ち物、支払い方法は？</summary><div class="faq-a"><p>特別な服装や持ち物は必要ありません。<br>ご来店時のお支払い(料金)は現金のみです。</p></div></details>
+      <details class="faq-item"><summary>駐車場はありますか？</summary><div class="faq-a"><p>はい、専用駐車場があります。</p></div></details>
+      <details class="faq-item"><summary>タバコは吸えますか？</summary><div class="faq-a"><p>店内は禁煙です。<br>店の外に喫煙所があります。</p></div></details>
     </div>
     <div class="faq-flow">
       <h3>初めての方の流れ</h3>
@@ -473,18 +473,18 @@
 </section>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"ポーカーのルールを知らなくても遊べますか?","acceptedAnswer":{"@type":"Answer","text":"はい、ルールを知らなくても大丈夫です。無料の初心者講習で、スタッフがルールを案内します。遊び始めてからも、迷ったときは隣でアドバイスします。"}},
-{"@type":"Question","name":"ポーカーって違法じゃないんですか?","acceptedAnswer":{"@type":"Answer","text":"POKER ROOM NINEは、遊ぶこと自体を楽しむアミューズメントです。現金や景品のやり取りは一切なく、チップを現金や景品に交換することもありません。ゲームセンターと同じ感覚で楽しめます。"}},
-{"@type":"Question","name":"いくらあれば遊べますか?","acceptedAnswer":{"@type":"Answer","text":"リングゲームは3,500円から、トーナメントは4,000円から遊べます。どちらもエントランス料1,000円を含み、追加のチップを買わなければ予算を抑えて楽しめます。水曜と木曜は、初心者の方が遊びやすい日です。隔週の水曜は、通常より気軽に座れる一卓があります。毎週木曜のトーナメントは、19時50分までに着席すれば、1stエントリーが無料です。エントランス料は必要です。"}},
-{"@type":"Question","name":"入場料やチャージ、チップの手数料はかかりますか?","acceptedAnswer":{"@type":"Answer","text":"入場時にエントランス料1,000円がかかります。ソフトドリンク飲み放題のドリンクバーが含まれ、プラス1,000円でアルコールも飲み放題にできます。チップの引き出し手数料・預入手数料は無料です。"}},
-{"@type":"Question","name":"初心者講習は無料ですか?何時まで受けられますか?","acceptedAnswer":{"@type":"Answer","text":"はい、無料です。所要時間は30分から1時間で、受付は営業時間中いつでもできます。"}},
-{"@type":"Question","name":"学生割引はありますか?","acceptedAnswer":{"@type":"Answer","text":"はい、学生証を見せると、初回のチップが半額になります。100BB(5,000円分)が2,500円です。2回目以降も、チップがなくなって買い足すときは学生特別価格で、100BB(5,000円分)が3,000円です。"}},
-{"@type":"Question","name":"予約は必要ですか?","acceptedAnswer":{"@type":"Answer","text":"予約は不要です。そのままご来店ください。年に数回、予約優先の特別なイベントがあります。その場合はイベントの告知でお知らせします。"}},
-{"@type":"Question","name":"営業時間は何時から何時までですか?","acceptedAnswer":{"@type":"Answer","text":"平日は18時から24時、土日祝は12時から24時です。一番にぎわうのは19時ごろからで、夜に向けて卓が埋まっていきます。"}},
-{"@type":"Question","name":"年齢制限はありますか?","acceptedAnswer":{"@type":"Answer","text":"18歳以上の方がご利用いただけます。"}},
-{"@type":"Question","name":"服装や持ち物、支払い方法は?","acceptedAnswer":{"@type":"Answer","text":"特別な服装や持ち物は必要ありません。ご来店時のお支払い(料金)は現金のみです。"}},
-{"@type":"Question","name":"駐車場はありますか?","acceptedAnswer":{"@type":"Answer","text":"はい、専用駐車場があります。"}},
-{"@type":"Question","name":"タバコは吸えますか?","acceptedAnswer":{"@type":"Answer","text":"店内は禁煙です。店の外に喫煙所があります。"}}
+{"@type":"Question","name":"ポーカーのルールを知らなくても遊べますか？","acceptedAnswer":{"@type":"Answer","text":"はい、ルールを知らなくても大丈夫です。無料の初心者講習で、スタッフがルールを案内します。遊び始めてからも、迷ったときは隣でアドバイスします。"}},
+{"@type":"Question","name":"ポーカーって違法じゃないんですか？","acceptedAnswer":{"@type":"Answer","text":"POKER ROOM NINEは、遊ぶこと自体を楽しむアミューズメントです。現金や景品のやり取りは一切なく、チップを現金や景品に交換することもありません。ゲームセンターと同じ感覚で楽しめます。"}},
+{"@type":"Question","name":"いくらあれば遊べますか？","acceptedAnswer":{"@type":"Answer","text":"リングゲームは3,500円から、トーナメントは4,000円から遊べます。どちらもエントランス料1,000円を含み、預入れチップがあればエントランス料のみで楽しめます。水曜と木曜は、初心者の方が遊びやすい日です。隔週の水曜は、通常より気軽に座れる一卓があります。毎週木曜のトーナメントは、19時50分までに着席すれば、1stエントリーが無料です。エントランス料は必要です。"}},
+{"@type":"Question","name":"入場料やチャージ、チップの手数料はかかりますか？","acceptedAnswer":{"@type":"Answer","text":"入場時にエントランス料1,000円がかかります。ソフトドリンク飲み放題のドリンクバーが含まれ、プラス1,000円でアルコールも飲み放題にできます。チップの引き出し手数料・預入手数料は無料です。"}},
+{"@type":"Question","name":"初心者講習は無料ですか？何時まで受けられますか？","acceptedAnswer":{"@type":"Answer","text":"はい、無料です。所要時間は30分から1時間で、受付は営業時間中いつでもできます。"}},
+{"@type":"Question","name":"学生割引はありますか？","acceptedAnswer":{"@type":"Answer","text":"はい、学生証を見せると、初回のチップが半額になります。100BB(5,000円分)が2,500円です。2回目以降も、チップがなくなって買い足すときは学生特別価格で、100BB(5,000円分)が3,000円です。"}},
+{"@type":"Question","name":"予約は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"予約は不要です。そのままご来店ください。年に数回、予約優先の特別なイベントがあります。その場合はイベントの告知でお知らせします。"}},
+{"@type":"Question","name":"営業時間は何時から何時までですか？","acceptedAnswer":{"@type":"Answer","text":"平日は18時から24時、土日祝は12時から24時です。一番にぎわうのは19時ごろからで、夜に向けて卓が埋まっていきます。"}},
+{"@type":"Question","name":"年齢制限はありますか？","acceptedAnswer":{"@type":"Answer","text":"18歳以上の方がご利用いただけます。"}},
+{"@type":"Question","name":"服装や持ち物、支払い方法は？","acceptedAnswer":{"@type":"Answer","text":"特別な服装や持ち物は必要ありません。ご来店時のお支払い(料金)は現金のみです。"}},
+{"@type":"Question","name":"駐車場はありますか？","acceptedAnswer":{"@type":"Answer","text":"はい、専用駐車場があります。"}},
+{"@type":"Question","name":"タバコは吸えますか？","acceptedAnswer":{"@type":"Answer","text":"店内は禁煙です。店の外に喫煙所があります。"}}
 ]}
 </script>
 
