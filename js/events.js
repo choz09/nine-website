@@ -241,6 +241,10 @@
       var p = v.play(); if(p && p.catch) p.catch(function(){});
     });
     if(el.showModal) el.showModal(); else el.setAttribute('open', '');
+    var ttl = el.querySelector("#ev-modal-title");
+    if(ttl){ ttl.setAttribute("tabindex", "-1"); ttl.focus({ preventScroll: true }); }
+    el.scrollTop = 0;
+    requestAnimationFrame(function(){ el.scrollTop = 0; });
     document.body.classList.add('ev-lock');
   }
   function splitLines(t){ return String(t || '').split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean); }

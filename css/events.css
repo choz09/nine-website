@@ -151,3 +151,4 @@ body.ev-lock{ overflow:hidden; }
 .ev-sect.dark h2{ color:var(--paper); }
 .ev-sect.dark p.ev-lead, .ev-sect.dark .rank-streak p, .ev-sect.dark .rank-close{ color:var(--paper); }
 .ev-sect.dark .rank-streak ul, .ev-sect.dark .ev-note{ color:var(--ink-soft); }
+.ev-modal #ev-modal-title:focus{ outline:none; }
