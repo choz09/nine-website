@@ -197,11 +197,29 @@
   .br-pc{ display:none; }
   .br-mobile{ display:inline; }
 }
+  /* 最上部の連絡バー(LINE・電話・来店案内) */
+  .topbar{ background:#0b0a09; color:var(--ink-soft); border-bottom:1px solid rgba(201,161,92,.28); }
+  .topbar-in{ max-width:1180px; margin:0 auto; padding:8px 32px; display:flex; align-items:center; justify-content:space-between; gap:8px 16px; flex-wrap:wrap; }
+  .topbar-note{ font-size:12px; font-weight:700; color:var(--gold-2); letter-spacing:.02em; }
+  .topbar-grps{ display:flex; align-items:center; gap:8px 20px; flex-wrap:wrap; }
+  .topbar-grp{ display:flex; align-items:center; gap:8px; }
+  .topbar-store{ font-size:11.5px; font-weight:700; color:var(--ink-soft); white-space:nowrap; }
+  .tb{ display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:0 16px; border-radius:999px; border:1px solid var(--gold); color:var(--gold-2); font-size:12.5px; font-weight:800; text-decoration:none; white-space:nowrap; }
+  .tb-line{ background:var(--gold); color:#20180a; }
+  @media (max-width:640px){
+    .topbar-in{ padding:8px 12px; justify-content:center; }
+    .topbar-note{ width:100%; text-align:center; font-size:11.5px; }
+    .topbar-grps{ width:100%; gap:8px; }
+    .topbar-grp{ width:100%; }
+    .tb{ flex:1; min-height:44px; padding:0 8px; font-size:13px; }
+    .topbar-store{ flex:none; width:5.2em; font-size:11px; white-space:normal; line-height:1.3; }
+  }
 </style>
 <link rel="stylesheet" href="css/events.css?v=20261120e">
 </head>
 <body>
 
+<div class="topbar" role="region" aria-label="LINE・電話・来店案内"><div class="topbar-in"><span class="topbar-note">予約不要・そのままご来店OK</span><div class="topbar-grps"><div class="topbar-grp"><a class="tb tb-line" href="https://lin.ee/VCfARDb">LINE</a><a class="tb" href="tel:0862896081">電話</a><a class="tb" href="mahjong.html#access">来店案内</a></div></div></div></div>
 <nav class="nav">
   <div class="wrap">
     <a class="logo" href="index.html">
@@ -309,7 +327,7 @@
   </div>
   <div class="bottom">
     <div>Nine — 麻雀ナイン / POKER ROOM NINE</div>
-    <div>岡山市北区南方5-6-5 今田ビル</div>
+    <div>麻雀ナイン:〒700-0807 岡山県岡山市北区南方5-6-5 今田ビル1階<br>POKER ROOM NINE:〒700-0807 岡山県岡山市北区南方5-6-5 今田ビル3階東</div>
   </div>
 </footer>
 

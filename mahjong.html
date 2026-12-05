@@ -260,6 +260,50 @@
   .sect.perks{ padding-left:16px; padding-right:16px; }
   .perks .card{ padding-left:18px; padding-right:18px; }
 }
+  /* 最上部の連絡バー(LINE・電話・来店案内) */
+  .topbar{ background:#0b0a09; color:var(--ink-soft); border-bottom:1px solid rgba(201,161,92,.28); }
+  .topbar-in{ max-width:1180px; margin:0 auto; padding:8px 32px; display:flex; align-items:center; justify-content:space-between; gap:8px 16px; flex-wrap:wrap; }
+  .topbar-note{ font-size:12px; font-weight:700; color:var(--gold-2); letter-spacing:.02em; }
+  .topbar-grps{ display:flex; align-items:center; gap:8px 20px; flex-wrap:wrap; }
+  .topbar-grp{ display:flex; align-items:center; gap:8px; }
+  .topbar-store{ font-size:11.5px; font-weight:700; color:var(--ink-soft); white-space:nowrap; }
+  .tb{ display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:0 16px; border-radius:999px; border:1px solid var(--gold); color:var(--gold-2); font-size:12.5px; font-weight:800; text-decoration:none; white-space:nowrap; }
+  .tb-line{ background:var(--gold); color:#20180a; }
+  @media (max-width:640px){
+    .topbar-in{ padding:8px 12px; justify-content:center; }
+    .topbar-note{ width:100%; text-align:center; font-size:11.5px; }
+    .topbar-grps{ width:100%; gap:8px; }
+    .topbar-grp{ width:100%; }
+    .tb{ flex:1; min-height:44px; padding:0 8px; font-size:13px; }
+    .topbar-store{ flex:none; width:5.2em; font-size:11px; white-space:normal; line-height:1.3; }
+  }
+  /* FAQ(初めての方へ、タップで開く) */
+  .faq{ padding:min(11vw,88px) 32px; text-align:center; border-bottom:1px solid var(--line); }
+  .faq .eyebrow{ font-family:"Montserrat",sans-serif; font-weight:700; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--wood); margin-bottom:16px; }
+  .faq h2{ font-family:"Noto Sans JP",sans-serif; font-weight:900; font-size:clamp(21px,2.8vw,28px); margin:0 0 28px; }
+  .faq-list{ max-width:720px; margin:0 auto; text-align:left; }
+  .faq-item{ border-top:1px solid var(--line); }
+  .faq-item:last-child{ border-bottom:1px solid var(--line); }
+  .faq-item summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 4px; font-weight:700; font-size:15px; line-height:1.6; color:var(--body-ink); }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:""; flex:none; width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:8px solid var(--gold); margin:0 8px 0 0; transition:transform .2s; }
+  .faq-item[open] summary::after{ transform:rotate(180deg); }
+  .faq-item summary:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .faq-a{ padding:0 4px 20px; font-size:14.5px; line-height:1.95; color:var(--body-muted); }
+  .faq-a p{ margin:0; }
+  .faq-flow{ max-width:720px; margin:36px auto 0; text-align:left; }
+  .faq-flow h3{ font-weight:900; font-size:17px; margin:0 0 14px; text-align:center; }
+  .faq-flow ol{ margin:0; padding:0; list-style:none; counter-reset:step; }
+  .faq-flow li{ counter-increment:step; display:flex; gap:14px; align-items:flex-start; padding:12px 4px; font-size:14.5px; line-height:1.8; color:var(--body-ink); border-top:1px solid var(--line); }
+  .faq-flow li:last-child{ border-bottom:1px solid var(--line); }
+  @media (max-width:640px){
+    .faq{ padding:56px 16px; }
+    .faq .wrap{ padding:0; }
+    .faq-item summary{ font-size:14.5px; padding:16px 2px; }
+    .faq-a{ font-size:14px; padding:0 2px 18px; }
+    .faq-flow li{ font-size:14px; }
+  }
+  .faq-flow li::before{ content:counter(step); flex:none; width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:var(--ink); color:var(--gold-2); font-family:"Montserrat",sans-serif; font-weight:700; font-size:13px; }
 </style>
 <script type="application/ld+json">
 {
@@ -274,7 +318,7 @@
   "postalCode": "700-0807",
   "addressRegion": "岡山県",
   "addressLocality": "岡山市北区",
-  "streetAddress": "南方5丁目6-5 今田ビル1階",
+  "streetAddress": "南方5-6-5 今田ビル1階",
   "addressCountry": "JP"
  },
  "openingHoursSpecification": [
@@ -297,9 +341,24 @@
 }
 </script>
 <link rel="stylesheet" href="css/events.css?v=20261120e">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"予約は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"予約は不要です。そのままご来店ください。"}},
+{"@type":"Question","name":"初めてでも大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"はい、初心者の方も歓迎です。スタッフがルールをご説明します。"}},
+{"@type":"Question","name":"フリーのルールを教えてください。","acceptedAnswer":{"@type":"Answer","text":"遊べるのは3人打ち麻雀です。赤ドラは各2枚、花牌あり、符計算なし、喰いタン・後付けありです。"}},
+{"@type":"Question","name":"フリーの料金はいくらですか？","acceptedAnswer":{"@type":"Answer","text":"1ゲーム300円です。"}},
+{"@type":"Question","name":"貸卓の料金はいくらですか？","acceptedAnswer":{"@type":"Answer","text":"1時間1,000円、6時間パックは5,000円です。短時間のご利用でも、最低料金として3時間分をいただきます。6時間パックは4人までの料金で、5名以上は1人500円を追加でいただきます。"}},
+{"@type":"Question","name":"学生割引はありますか？","acceptedAnswer":{"@type":"Answer","text":"はい、学生証を見せると、貸卓が1時間800円、6時間パックは4,000円になります。"}},
+{"@type":"Question","name":"営業時間と定休日は？","acceptedAnswer":{"@type":"Answer","text":"毎日9:00から営業しています。定休日は12月31日と1月1日のみです。"}},
+{"@type":"Question","name":"駐車場はありますか？","acceptedAnswer":{"@type":"Answer","text":"はい、無料の駐車場が9台分あります。同じビルのPOKER ROOM NINEと共用です。"}},
+{"@type":"Question","name":"飲食物の持ち込みはできますか？","acceptedAnswer":{"@type":"Answer","text":"はい、飲食物の持ち込みはOKです。貸卓のドリンクバーは1人300円で飲み放題です。ドリンクバーを付ける場合は全員分になります。"}},
+{"@type":"Question","name":"Wi-Fiやスマホの充電はできますか？","acceptedAnswer":{"@type":"Answer","text":"はい、無料Wi-Fiと、全席でのスマホ充電をご利用いただけます。"}}
+]}
+</script>
 </head>
 <body>
 
+<div class="topbar" role="region" aria-label="LINE・電話・来店案内"><div class="topbar-in"><span class="topbar-note">予約不要・そのままご来店OK</span><div class="topbar-grps"><div class="topbar-grp"><a class="tb tb-line" href="https://lin.ee/VCfARDb">LINE</a><a class="tb" href="tel:0862896081">電話</a><a class="tb" href="#access">来店案内</a></div></div></div></div>
 <nav class="nav">
   <div class="wrap">
     <a class="logo" href="index.html">
@@ -423,6 +482,25 @@
   <p>未成年者及び暴力団関係者と<br class="br-mobile">おぼしき方の入店は<br class="br-mobile">お断りしています。</p>
 </div>
 
+<section class="faq reveal" id="faq">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2>よくある質問</h2>
+    <div class="faq-list">
+      <details class="faq-item"><summary>予約は必要ですか？</summary><div class="faq-a"><p>予約は不要です。<br>そのままご来店ください。</p></div></details>
+      <details class="faq-item"><summary>初めてでも大丈夫ですか？</summary><div class="faq-a"><p>はい、初心者の方も歓迎です。<br>スタッフがルールをご説明します。</p></div></details>
+      <details class="faq-item"><summary>フリーのルールを教えてください。</summary><div class="faq-a"><p>遊べるのは3人打ち麻雀です。<br>赤ドラは各2枚、花牌あり、符計算なし、喰いタン・後付けありです。</p></div></details>
+      <details class="faq-item"><summary>フリーの料金はいくらですか？</summary><div class="faq-a"><p>1ゲーム300円です。</p></div></details>
+      <details class="faq-item"><summary>貸卓の料金はいくらですか？</summary><div class="faq-a"><p>1時間1,000円、6時間パックは5,000円です。<br>短時間のご利用でも、最低料金として3時間分をいただきます。<br>6時間パックは4人までの料金で、5名以上は1人500円を追加でいただきます。</p></div></details>
+      <details class="faq-item"><summary>学生割引はありますか？</summary><div class="faq-a"><p>はい、学生証を見せると、貸卓が1時間800円、6時間パックは4,000円になります。</p></div></details>
+      <details class="faq-item"><summary>営業時間と定休日は？</summary><div class="faq-a"><p>毎日9:00から営業しています。<br>定休日は12月31日と1月1日のみです。</p></div></details>
+      <details class="faq-item"><summary>駐車場はありますか？</summary><div class="faq-a"><p>はい、無料の駐車場が9台分あります。<br>同じビルのPOKER ROOM NINEと共用です。</p></div></details>
+      <details class="faq-item"><summary>飲食物の持ち込みはできますか？</summary><div class="faq-a"><p>はい、飲食物の持ち込みはOKです。<br>貸卓のドリンクバーは1人300円で飲み放題です。<br>ドリンクバーを付ける場合は全員分になります。</p></div></details>
+      <details class="faq-item"><summary>Wi-Fiやスマホの充電はできますか？</summary><div class="faq-a"><p>はい、無料Wi-Fiと、全席でのスマホ充電をご利用いただけます。</p></div></details>
+    </div>
+  </div>
+</section>
+
 <section class="sect access reveal" id="access">
   <div class="wrap">
     <div class="map">
@@ -430,8 +508,8 @@
     </div>
     <div class="cell">
       <div class="eyebrow">麻雀ナイン</div>
-      <h3>岡山市北区南方5-6-5 今田ビル1F</h3>
-      <p>営業時間 9:00〜LAST ／ 専用駐車場あり(両店舗共用)</p>
+      <h3>岡山市北区南方5-6-5<br class="br-mobile">今田ビル1階</h3>
+      <p>営業時間 9:00〜LAST ／ 専用駐車場9台・無料(両店舗共用)</p>
       <a class="tel" href="tel:0862896081">086-289-6081</a>
     </div>
   </div>
@@ -456,7 +534,7 @@
     </div>
     <div class="col">
       <b>POKER ROOM NINE</b>
-      <div>086-250-0724</div>
+      <div><a href="tel:0862500724">086-250-0724</a></div>
       <div><a href="https://www.instagram.com/poker_room_nine/">Instagram</a> ／ <a href="https://x.com/poker_room_9">X</a></div>
     </div>
     <div class="col">
@@ -467,7 +545,7 @@
   </div>
   <div class="bottom">
     <div>Nine — 麻雀ナイン / POKER ROOM NINE</div>
-    <div>岡山市北区南方5-6-5 今田ビル</div>
+    <div>麻雀ナイン:〒700-0807 岡山県岡山市北区南方5-6-5 今田ビル1階<br>POKER ROOM NINE:〒700-0807 岡山県岡山市北区南方5-6-5 今田ビル3階東</div>
   </div>
 </footer>
 
