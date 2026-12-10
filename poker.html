@@ -210,6 +210,13 @@
   }
   .pair .aside{ background:var(--paper2); border-radius:10px; padding:16px 18px; font-size:12.5px; color:var(--body-muted); line-height:1.9; }
   @media (max-width:760px){ .pair .grid{ grid-template-columns:1fr; } }
+  /* 初めての方の流れ: PC幅は左カードの写真の下、スマホ幅はFAQの下(同じ文面を2か所に置いている。直すときは両方) */
+  .pair .card-flow{ display:none; }
+  @media (min-width:761px){
+    .pair .card-flow{ display:block; max-width:none; margin:28px 0 0; }
+    .pair .card .card-flow h3{ font-size:16px; text-align:left; margin:0 0 10px; }
+    .faq .faq-flow{ display:none; }
+  }
 
   /* ---------------- budget table ---------------- */
   .budget table{ width:100%; max-width:560px; margin:0 auto; border-collapse:collapse; text-align:center; font-size:15px; }
@@ -444,17 +451,30 @@
         <h3>1人でも、大丈夫。</h3>
         <p>来店したら、<br class="br-mobile">まずスタッフが<br class="br-mobile">ルールをひとつずつご案内します。<br class="br-mobile"><br class="br-pc">迷ったときのアドバイスも、<br class="br-mobile">隣でしっかりサポート。<br class="br-mobile"><br class="br-pc">気づけば周りのお客さんとも<br class="br-mobile">自然に会話が生まれる、<br class="br-mobile">そんな空間です。</p>
         <img class="photo-slot-img" src="img/poker-staff-explain.jpg" alt="スタッフが新規のお客様にルールを説明している様子" loading="lazy">
+        <div class="faq-flow card-flow">
+          <h3>初めての方の流れ</h3>
+          <ol>
+            <li>受付で「ポーカーは初めてです」と伝える</li>
+            <li>スタッフがルールを案内(30分〜1時間)</li>
+            <li>チップを受け取る</li>
+            <li>実際のゲームで、<br class="br-mobile">隣のアドバイスを受けながら遊ぶ</li>
+          </ol>
+        </div>
       </div>
       <div class="card">
         <h3>グループでも、<br class="br-mobile">もちろん。</h3>
-        <div class="value-badge">8人で4時間なら、1人¥1,000〜。</div>
+        <div class="value-badge">8人・4時間で、<br class="br-mobile">卓料金は1人¥1,000から。(税込)</div>
         <p>貸卓プラン</p>
+        <p class="price-note">料金は1テーブルあたり・税込。<br class="br-mobile">最大9人まで、複数テーブルも歓迎。</p>
         <ul class="price-list">
           <li><span>ディーラー付き</span><span>¥4,000/h</span></li>
           <li><span>ディーラーなし</span><span>¥2,000/h</span></li>
         </ul>
-        <p class="price-note">ソフトドリンク飲み放題<br class="br-mobile">+¥1,000/人。<br class="br-mobile">飲食物の持ち込みもOKです。</p>
-        <div class="aside">岡山にはまだ、大学のポーカーサークルがありません。<br class="br-mobile"><br class="br-pc">立ち上げてみたい方は、お気軽にご相談ください。</div>
+        <p class="price-note"><strong>例)8人・4時間</strong><br>ディーラーなし:¥2,000×4時間=¥8,000 <br class="br-mobile">→ 1人¥1,000<br>ディーラー付き:¥4,000×4時間=¥16,000 <br class="br-mobile">→ 1人¥2,000</p>
+        <p class="price-note">ソフトドリンク飲み放題は<br class="br-mobile">+¥1,000/人。<br class="br-mobile">(税込、つける場合は全員分)<br>飲食物の持ち込みもOKです。</p>
+        <p class="price-note"><strong>ご相談のときに</strong><br>日にち・人数・始まりと終わりの時刻を<br class="br-mobile">教えてください。</p>
+        <p class="price-note"><strong>ご予約</strong><br>DMまたはLINEで。<br>ディーラーなしは、<br class="br-mobile">当日のご予約もOKです(空席時)。<br>ディーラー付きは、<br class="br-mobile">事前のご連絡をお願いします<br class="br-mobile">(当日は要相談)。</p>
+        <div class="aside">岡山にはまだ、大学のポーカー<br class="br-mobile">サークルがありません。<br class="br-mobile"><br class="br-pc">立ち上げてみたい方は、お気軽に<br class="br-mobile">ご相談ください。</div>
       </div>
     </div>
   </div>
@@ -485,7 +505,7 @@
         <li>受付で「ポーカーは初めてです」と伝える</li>
         <li>スタッフがルールを案内(30分〜1時間)</li>
         <li>チップを受け取る</li>
-        <li>実際のゲームで、隣のアドバイスを受けながら遊ぶ</li>
+        <li>実際のゲームで、<br class="br-mobile">隣のアドバイスを受けながら遊ぶ</li>
       </ol>
     </div>
   </div>
