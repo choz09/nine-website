@@ -247,6 +247,8 @@
     requestAnimationFrame(function(){ el.scrollTop = 0; });
     document.body.classList.add('ev-lock');
   }
+  /* リングの「¥2,500〜」(最小購入のチップ代)には、エントランス料が別だと分かる注記を足す(シートの値はそのまま) */
+  function entranceNote(t){ t = String(t == null ? '' : t); return /エントランス/.test(t) ? t : t.replace(/(¥2,500〜)/, '$1 別途エントランス料1,000円'); }
   function splitLines(t){ return String(t || '').split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean); }
   function detailForFixed(f){
     /* シートの「詳細本文」「項目一覧」「注意書き」「動画」があればそれを使い、空なら上のCOPY・MEDIAの控えを使う */
@@ -264,7 +266,7 @@
     var time = e.start ? (e.late ? e.start + ' スタート / ' + e.late + ' レジクロ' : e.start + '〜') : '';
     var meta = (+dp[1]) + '/' + (+dp[2]) + '(' + WEEK.charAt(dt.getUTCDay()) + ')' + (time ? ' ' + time : '');
     var posters = e.poster ? e.poster.split(/[,、]\s*/).map(function(p){ return 'img/events/' + p; }) : (m && m.posters) || [];
-    return { title: shown(e.title), meta: meta, lines: [e.d1, e.d2, e.desc], posters: posters, video: m && m.video };
+    return { title: shown(e.title), meta: meta, lines: [entranceNote(e.d1), e.d2, e.desc], posters: posters, video: m && m.video };
   }
 
   /* ---------- カード(初心者おすすめ・リングゲームのお楽しみ) ---------- */
@@ -273,7 +275,7 @@
     if(t.indexOf('/') > -1) t = t.split('/')[0] + 'スタート';
     var freq = /隔週/.test(f.kind) ? '隔週' : '毎週';
     if(f.day && f.day !== '毎日') a.push(freq + f.day + '曜 ' + t);
-    if(f.price) a.push(f.price.replace(/^Buy-in：/, '参加費 '));
+    if(f.price) a.push(entranceNote(f.price.replace(/^Buy-in：/, '参加費 ')));
     return a.join(' / ');
   }
   function cardHtml(f, i){
@@ -315,7 +317,7 @@
         var title, sub = '', badge = '';
         if(e){ title = shown(e.title); sub = [startText(e) ? startText(e) : '', e.late ? '(レジクロ ' + e.late + ')' : ''].filter(Boolean).join(' '); if(isBeginner(e)) badge = COPY.beginnerBadge; }
         else { title = COPY.ringDay; sub = COPY.ringDaySub; }
-        if(e && !sub && e.d1) sub = e.d1;
+        if(e && !sub && e.d1) sub = entranceNote(e.d1);
         btn.innerHTML = '<span class="wd-date"><b>' + d.dt.getUTCDate() + '</b><span>' + 'SUN MON TUE WED THU FRI SAT'.split(' ')[d.dt.getUTCDay()] + '</span></span>' +
           '<span class="wd-body"><span class="wd-title">' + esc(title) + '</span>' + (sub ? '<span class="wd-sub">' + esc(sub) + '</span>' : '') + '</span>' +
           (badge ? '<span class="wd-badge">' + esc(badge) + '</span>' : '');

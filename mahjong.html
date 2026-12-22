@@ -306,6 +306,19 @@
     .faq-flow li{ font-size:14px; }
   }
   .faq-flow li::before{ content:counter(step); flex:none; width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:var(--ink); color:var(--gold-2); font-family:"Montserrat",sans-serif; font-weight:700; font-size:13px; }
+  /* はじめての方へ(料金・予約・営業時間のまとまり) */
+  .first-guide{ padding:min(10vw,72px) 32px; text-align:center; border-bottom:1px solid var(--line); }
+  .first-guide h2{ font-family:"Noto Sans JP",sans-serif; font-weight:900; font-size:clamp(21px,2.8vw,28px); margin:0 0 26px; }
+  .fg-list{ max-width:640px; margin:0 auto; text-align:left; }
+  .fg-row{ display:grid; grid-template-columns:8em 1fr; gap:4px 16px; padding:15px 4px; border-top:1px solid var(--line); }
+  .fg-row:last-child{ border-bottom:1px solid var(--line); }
+  .fg-list dt{ margin:0; font-weight:800; font-size:13.5px; color:var(--wood); line-height:1.8; }
+  .fg-list dd{ margin:0; font-weight:700; font-size:15px; color:var(--body-ink); line-height:1.8; }
+  @media (max-width:640px){
+    .first-guide{ padding:48px 16px; }
+    .fg-row{ grid-template-columns:1fr; padding:13px 2px; }
+    .fg-list dd{ font-size:14.5px; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -342,7 +355,7 @@
  "@context": "https://schema.org"
 }
 </script>
-<link rel="stylesheet" href="css/events.css?v=20261205a">
+<link rel="stylesheet" href="css/events.css?v=20261222a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"予約は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"予約は不要です。そのままご来店ください。"}},
@@ -398,6 +411,18 @@
 
 <section id="mj-strip" hidden></section>
 
+
+<section class="first-guide reveal" id="first">
+  <div class="wrap">
+    <h2>予約なしで、ひとりでもどうぞ</h2>
+    <dl class="fg-list">
+      <div class="fg-row"><dt>初心者</dt><dd>歓迎です。スタッフがルールを説明します</dd></div>
+      <div class="fg-row"><dt>フリー</dt><dd>3人打ち。1ゲーム300円</dd></div>
+      <div class="fg-row"><dt>予約</dt><dd>不要です。ひとりでもそのままどうぞ</dd></div>
+      <div class="fg-row"><dt>営業時間</dt><dd>毎日9:00〜LAST。休みは12/31と1/1のみ</dd></div>
+    </dl>
+  </div>
+</section>
 
 <section class="sect reveal" id="about">
   <div class="wrap">
@@ -598,7 +623,7 @@
 })();
 </script>
 <div id="mj-bar" hidden></div>
-<script src="js/events.js?v=20261205a" defer></script>
-<script src="js/mj-campaign.js?v=20261205a" defer></script>
+<script src="js/events.js?v=20261222a" defer></script>
+<script src="js/mj-campaign.js?v=20261222a" defer></script>
 </body>
 </html>

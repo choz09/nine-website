@@ -354,6 +354,19 @@
     .topbar-btn{ flex:1; min-height:44px; padding:0 8px; font-size:13px; }
     .topbar-store{ flex:none; width:5.2em; font-size:11px; white-space:normal; line-height:1.3; }
   }
+  /* はじめての方へ(料金・予約・営業時間のまとまり) */
+  .first-guide{ padding:min(10vw,72px) 32px; text-align:center; border-bottom:1px solid var(--line); }
+  .first-guide h2{ font-family:"Noto Sans JP",sans-serif; font-weight:900; font-size:clamp(21px,2.8vw,28px); margin:0 0 26px; }
+  .fg-list{ max-width:640px; margin:0 auto; text-align:left; }
+  .fg-row{ display:grid; grid-template-columns:8em 1fr; gap:4px 16px; padding:15px 4px; border-top:1px solid var(--line); }
+  .fg-row:last-child{ border-bottom:1px solid var(--line); }
+  .fg-list dt{ margin:0; font-weight:800; font-size:13.5px; color:var(--wood); line-height:1.8; }
+  .fg-list dd{ margin:0; font-weight:700; font-size:15px; color:var(--body-ink); line-height:1.8; }
+  @media (max-width:640px){
+    .first-guide{ padding:48px 16px; }
+    .fg-row{ grid-template-columns:1fr; padding:13px 2px; }
+    .fg-list dd{ font-size:14.5px; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -397,7 +410,7 @@
  "@context": "https://schema.org"
 }
 </script>
-<link rel="stylesheet" href="css/events.css?v=20261205a">
+<link rel="stylesheet" href="css/events.css?v=20261222a">
 </head>
 <body>
 
@@ -438,6 +451,18 @@
 </header>
 
 <section class="today-strip" id="today-strip" aria-label="今日のイベント" hidden></section>
+
+<section class="first-guide reveal" id="first">
+  <div class="wrap">
+    <h2>はじめての方へ。<br class="br-mobile">予約はいりません。</h2>
+    <dl class="fg-list">
+      <div class="fg-row"><dt>はじめての料金</dt><dd>リング3,500円〜、トーナメント4,000円〜</dd></div>
+      <div class="fg-row"><dt>含まれるもの</dt><dd>エントランス料1,000円込み。<br class="br-mobile">ソフトドリンク飲み放題。</dd></div>
+      <div class="fg-row"><dt>予約と時間</dt><dd>予約不要。平日18〜24時、土日祝12〜24時</dd></div>
+      <div class="fg-row"><dt>安心</dt><dd>現金・景品のやり取りは一切ありません</dd></div>
+    </dl>
+  </div>
+</section>
 
 <section class="trust reveal">
   <div class="wrap">
@@ -722,6 +747,6 @@
 })();
 </script>
 <div class="today-bar" id="today-bar" hidden></div>
-<script src="js/events.js?v=20261205a" defer></script>
+<script src="js/events.js?v=20261222a" defer></script>
 </body>
 </html>
