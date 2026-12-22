@@ -1,0 +1,31 @@
+{
+  "_memo": "店舗情報の正本(GBPと同じ値)。営業時間・住所・電話・駐車場・料金を変えるときは、まずここを直し、tools/update-site.js → tools/check-site.js の順に実行する。",
+  "address": { "postal": "700-0807", "region": "岡山県", "locality": "岡山市北区", "street": "南方5-6-5", "building": "今田ビル" },
+  "parking": { "spaces": 9, "text": "専用駐車場9台・無料", "shared": "(両店舗共用)" },
+  "stores": {
+    "poker": {
+      "name": "POKER ROOM NINE",
+      "floor": "3階東",
+      "phone": "086-250-0724",
+      "hours": [
+        { "label": "平日", "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "open": "18:00", "close": "24:00" },
+        { "label": "土日祝", "days": ["Saturday", "Sunday"], "open": "12:00", "close": "24:00" }
+      ]
+    },
+    "mahjong": {
+      "name": "麻雀ナイン",
+      "floor": "1階",
+      "phone": "086-289-6081",
+      "hoursText": "営業時間 9:00〜LAST",
+      "hours": [
+        { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "open": "09:00", "close": "24:00" }
+      ],
+      "_intentionalDiff": "GBPは「9:00〜0:00」。サイトは雀荘の慣習で「9:00〜LAST」(矢野決定)。意図したずれ。"
+    }
+  },
+  "prices": {
+    "poker": { "ringFrom": "3,500", "tournamentFrom": "4,000", "entrance": "1,000", "studentChip": "5,000→2,500" },
+    "mahjong": { "free": "300", "rentalHour": "1,000", "rentalPack": "5,000", "studentHour": "800", "studentPack": "4,000" }
+  },
+  "stale": ["16:00", "6台", "平日 16", "2,500円〜", "5丁目"]
+}
