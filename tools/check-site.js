@@ -41,7 +41,7 @@ for (const p of pages) {
 }
 must('poker', `¥${pr.poker.ringFrom}〜`, '料金表・meta'); must('poker', `¥${pr.poker.tournamentFrom}〜`, '料金表');
 must('poker', `リングゲームは${pr.poker.ringFrom}円から`, 'FAQ'); must('poker', `トーナメントは${pr.poker.tournamentFrom}円から`, 'FAQ');
-must('poker', `リング${pr.poker.ringFrom}円〜、トーナメント${pr.poker.tournamentFrom}円〜`, '「はじめての方へ」');
+must('poker', `リングゲーム：${pr.poker.ringFrom}円〜`, '「はじめての方へ」'); must('poker', `トーナメント：${pr.poker.tournamentFrom}円〜`, '「はじめての方へ」');
 must('poker', `エントランス料${pr.poker.entrance}円`, 'FAQ・「はじめての方へ」');
 must('mahjong', `1ゲーム${pr.mahjong.free}円`, 'FAQ・「はじめての方へ」');
 must('mahjong', `1時間${pr.mahjong.rentalHour}円、6時間パックは${pr.mahjong.rentalPack}円`, 'FAQ貸卓');
