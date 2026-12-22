@@ -15,7 +15,8 @@
 <meta property="og:image" content="https://choz09.github.io/nine-website/img/card-mahjong.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script>if ("scrollRestoration" in history) { history.scrollRestoration = "manual"; } const __resetScroll = () => window.scrollTo(0,0); __resetScroll(); window.addEventListener("load", __resetScroll); setTimeout(__resetScroll, 50); setTimeout(__resetScroll, 250); setTimeout(__resetScroll, 600);</script>
-<link rel="preload" as="image" href="img/hero-mahjong.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-mahjong-sm.webp" type="image/webp" media="(max-width:640px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-mahjong.webp" type="image/webp" media="(min-width:641px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -134,6 +135,13 @@
     padding:min(15vw,116px) 32px min(11vw,88px);
     min-height:72vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
     border-bottom:1px solid var(--line);
+  }
+  @media (max-width:640px){
+    .hero{
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(247,244,236,.95) 62%,var(--paper) 100%),
+        url('img/hero-mahjong-sm.webp') center 40%/cover no-repeat;
+    }
   }
   .hero .photo-note{
     position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
